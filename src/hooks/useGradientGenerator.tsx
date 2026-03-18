@@ -1,5 +1,4 @@
 import { useState, useCallback } from 'react';
-import { generateRandomSVG } from '@/lib/services/gradientGenerator';
 import { colorToParam } from '@/lib/utils';
 
 export function useGradientGenerator() {
@@ -28,7 +27,7 @@ export function useGradientGenerator() {
 
   const downloadGradient = useCallback(() => {
     if (!svgContent) return;
-    
+
     const blob = new Blob([svgContent], { type: 'image/svg+xml' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
